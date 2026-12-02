@@ -125,7 +125,11 @@ case 2:
         cin.ignore();
         getline(cin, R_name[b]);
 
+<<<<<<< HEAD
+        cout << "Enter the modified Resident Address :";
+=======
         cout << "Enter the modified Resident Block :";
+        cin.ignore();
         getline(cin, Address[b]);
 
         cout << "Modified Contact no :";
@@ -157,7 +161,11 @@ case 4:
 
         cout << "Resident Name :"<<R_name[b]<<endl;
 
+<<<<<<< HEAD
+        cout << "Enter the Resident Address :"<<Address[b]<<endl;
+=======
         cout << "Enter the Resident Block :"<<Address[b]<<endl;
+>>>>>>> origin/main
         
         cout << "Contact no :"<< contact_no[b]<<endl;
 
@@ -181,55 +189,33 @@ case 6:
         cout<<"Service status of Household-"<<ID[b]<<" was deactivated successfully"<<endl;
     }
     break;
+    
 case 7:
 ft='N';
 break;
 default:
-    cout << "Invalid Choice-Enter(1-6)\n";
-    ft = 'y';
-    break;
+cout<<"Invalid Choice-Exited";
     }
-   
-   if(choice>0 && choice<=6) {
-   cout<<"\nDo you want to perform any action again(Y/N):";
-   cin>>ft;
    }
-        }while(ft=='y' || ft=='Y');
+   ofstream file("Residents Details");
    
+   for(int i =0; i < n; i++){
+       
+       file <<"\n\nDetails of Resident-"<<i+1<<":\n";
+       file << "Household ID :"<<ID[i]<<endl;
+
+       file << "Resident Name :"<<R_name[i]<<endl;
+
+        file << "Enter the Resident Block :"<<Address[i]<<endl;
+        
+        file << "Contact no :"<< contact_no[i]<<endl;
+
+        file << "Service Status :"<< status[i]<<endl;
+       
+   }
+   
+   file.close();
  }
- void binaryTest() {
-    ofstream out("residents.dat", ios::binary);
-    for(int i=0;i<n;i++) {
-        out<<ID[i]<<endl;
-        out<<R_name[i]<<endl;
-        out<<Address[i]<<endl;
-        out<<contact_no[i]<<endl;
-        out<<status[i]<<endl;
-    }
-    out.close();
-
-    ifstream in("residents.dat", ios::binary);
-    for(int i=0;i<n;i++) {
-        int id;
-        long long contact;
-        string name, block, st;
-
-        in>>id;
-        in.ignore();
-        getline(in,name);
-        getline(in,block);
-        in>>contact;
-        in>>st;
-
-        if(id!=ID[i] || name!=R_name[i] || block!=Address[i]
-           || contact!=contact_no[i] || st!=status[i]) {
-            cout<<"Data does not match"<<endl;
-            return;
-        }
-        cout<<"Restored: "<<id<<", "<<name<<", "<<block<<", "<<contact<<", "<<st<<endl;
-    }
-    cout<<"Saved and restored data match"<<endl;
-}
  
  public:
      string caname,des,ins;
@@ -243,14 +229,22 @@ void waste() {
     cout<<"\n\nEnter the Waste Category Details:\n";
     cin.ignore();
     catname:
+<<<<<<< HEAD
+    cout<<"Enter the Category Name:\n";
+=======
     cout<<"Enter the Category Name:";
+    cin.ignore();
     getline(cin,caname);
     if(caname==" " || caname.empty()) {
         cout<<"Name is missing"<<endl;
         goto catname;
     }
     cname.push_back(caname);
+<<<<<<< HEAD
+    cout<<"\nEnter the Waste Category ID:";
+=======
     cout<<"Enter the Waste Category ID:";
+>>>>>>> origin/main
     cin>>wid;
     cid.push_back(wid);
     cout<<"Enter the Category Description:";
@@ -263,15 +257,40 @@ void waste() {
     cout<<"Is the Category Recyclable/Biodegradable/Waste (R/C/W):";
     cin>>y;
     Y.push_back(y);
-    
+    ofstream file("Waste Category Details");
+    int i=0;
+    file<<"Waste Category Name: "<<cname[i];
+    file << "Waste Category ID: "<<cid[i]<<endl;
+    file << "Category Description: "<<desc[i]<< endl;
+    file << "Handling Instructions: "<<inst[i]<< endl;
+    file << "Recyclable:"<<y<<endl;
+    i++;
+    file.close();
+    i++;
     cout<<"Do you want to add more Categories:(Y/N):";
     cin>>y;
     } while(y=='y' || y=='Y');
     
+>>>>>>> origin/main
 }
 
 public: 
 
+<<<<<<< HEAD
+int R_ID;
+string date;
+string wCat;
+int E_quantity;
+string collection_status="pending";
+
+void collection_req() {
+cout<<"\n\nEnter the Collection Request Details:\n";
+    cout << "Request_ID :";
+    cin >> R_ID;
+    
+    cout << "Date :";
+    cin >> date;
+=======
 int r;
 int R_ID[100];
 int R_HID[100];          
@@ -307,17 +326,22 @@ cout<<"\nEnter the number of Collection requests:"<<endl;
     
     cout << "Date (0-31) :";
     cin >> date[k];
+>>>>>>> origin/main
     
     wCa:
     
     cout << "Waste Category :";
-    cin>>wCat[k];
+    getline(cin,wCat[k]);
     
     int count = 0;
     
     for(int i=0; i < cname.size();i++){
         
+<<<<<<< HEAD
+    if(wCat == cname[i]){
+=======
     if(wCat[k] == cname[i]){
+>>>>>>> origin/main
         
         count++;
     }
@@ -339,7 +363,57 @@ cout<<"\nEnter the number of Collection requests:"<<endl;
     EQ:
     
     cout << "Estimated Quantity(in kg) :";
+<<<<<<< HEAD
+    cin >> E_quantity;
+
+            if(E_quantity <= 0){
+                
+                cout << "Invalid Quantity" << endl;
+                
+                goto EQ;
+            }
+    
+}
+public:
+    int vid[100],capacity[100],k;
+    string staff[100],area[100],availability[100];
+    
+    void vehicle() {
+    cout<<"\n\nEnter the Vehicle and Staff Details:\n";
+    cout<<"Enter number of Vehicles: ";
+    cin>>k;
+
+    for(int i=0;i<k;i++) {
+    cout<<"\nEnter Vehicle-"<<i+1<<" details:\n";
+    vid:
+    cout<<"Vehicle ID:";
+    cin>>vid[i];
+    for(int j=0;j<i;j++) {
+        if(vid[i]==vid[j]) {
+            cout<<"Duplicate Vehicle ID:";
+            goto vid;
+        }
+    }
+    cout<<"Staff / Team Name:";
+    cin.ignore();
+    getline(cin,staff[i]);
+    cout<<"Capacity (kg):";
+    cin>>capacity[i];
+    avail:
+    cout<<"Availability (Available/Unavailable):";
+    cin>>availability[i];
+    if(availability[i]!="Available" && availability[i]!="available" && availability[i]!="Unavailable" && availability[i]!="unavailable") {
+        cout<<"Invalid availability"<<endl;
+            goto avail;
+    }
+    cout<<"Assigned Area / Block:";
+    cin.ignore();
+    getline(cin,area[i]);
+    }
+    }
+=======
     cin >> E_quantity[k];
+>>>>>>> origin/main
 
             if(E_quantity[k] <= 0){
                 
@@ -893,12 +967,7 @@ int main(){
     r.collection_req();
     r.rcases();
     r.vehicle();
-    r.scheduling();
-    r.collection_record();
-    r.segregation();
-    r.charges();
-    r.report();
-    r.CRreport();
+    
 
     return 0;
 }
