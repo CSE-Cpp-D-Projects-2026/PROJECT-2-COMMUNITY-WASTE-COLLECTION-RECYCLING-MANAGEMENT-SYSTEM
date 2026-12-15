@@ -29,6 +29,7 @@ class Resident{
          
          
         void disp(){
+<<<<<<< HEAD
         if(n==0) {
             int newR;
             while(true) {
@@ -82,10 +83,44 @@ if(contact_no[i]<1000000000LL || contact_no[i]>9999999999LL) {
         else {
             cout << "\nLoaded " << n << " restored resident(s) from saved records.\n";
         }
+=======
+        
+        for(int i=0;i<n;i++) {
+                cout<<"\n\nEnter the detail of Resident-"<<i+1<<":\n";
+        id:
+        cout << "\nEnter the Household ID :";
+        cin >> ID[i];
+
+        for(int j=0;j<i;j++) {
+            if(ID[i]==ID[j]) {
+                cout<<"Duplicate ID detected"<<endl;
+                goto id;
+            }
+        }
+
+        cout << "Enter the Resident Name :";
+        cin.ignore();
+        getline(cin, R_name[i]);
+
+        cout << "Enter the Resident Block :";
+        getline(cin, Address[i]);
+
+        cout << "Contact no :";
+        cin >> contact_no[i];
+        status:
+        cout << "Service Status(Active / Inactive) :";
+        cin >> status[i];
+        if(status[i]!="active" && status[i]!="Active" && status[i]!="Inactive" && status[i]!="inactive") {
+            cout<<"Invalid status"<<endl;
+            goto status;
+        }
+        }
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
         do{
         cout<<"Do you want to perform any of the following operations(1-7):\n";
         cout<<"1.Add\n2.Modify\n3.delete\n4.Search and Display\n5.Activate\n6.Deactivate\n7.Exit\n";
         
+<<<<<<< HEAD
         try {
             cin>>choice;
             if(choice<1 || choice>7) {
@@ -98,6 +133,9 @@ if(contact_no[i]<1000000000LL || contact_no[i]>9999999999LL) {
             continue;
         }
 
+=======
+        cin>>choice;
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
         if(choice>1 && choice<=6) {
             cout<<"Enter the Household ID of the Resident that You want to Perform the Action:";
             cin>>a;
@@ -176,6 +214,10 @@ case 2:
         getline(cin, R_name[b]);
 
         cout << "Enter the modified Resident Block :";
+<<<<<<< HEAD
+=======
+        cin.ignore();
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
         getline(cin, Address[b]);
 
         cn3:
@@ -238,6 +280,10 @@ case 6:
         status[b]="Inactive";
     }
     break;
+<<<<<<< HEAD
+=======
+    
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
 case 7:
 ft='N';
 break;
@@ -253,6 +299,10 @@ default:
    }
         }while(ft=='y' || ft=='Y');
    
+<<<<<<< HEAD
+=======
+   file.close();
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
  }
  void binaryTest() {
     try {
@@ -311,12 +361,63 @@ default:
      vector<int>cid;
      vector<char>Y;
 void waste() {
+<<<<<<< HEAD
     if(cname.size()>0) {
         char addMore;
         cout<<"\n"<<cname.size()<<" Waste Categories already loaded. Add more? (Y/N): ";
         cin>>addMore;
         if(addMore!='y' && addMore!='Y') return;
     }
+=======
+    do{
+    cout<<"\n\nEnter the Waste Category Details:\n";
+    cin.ignore();
+    catname:
+<<<<<<< HEAD
+    cout<<"Enter the Category Name:\n";
+=======
+    cout<<"Enter the Category Name:";
+    cin.ignore();
+    getline(cin,caname);
+    if(caname==" " || caname.empty()) {
+        cout<<"Name is missing"<<endl;
+        goto catname;
+    }
+    cname.push_back(caname);
+<<<<<<< HEAD
+    cout<<"\nEnter the Waste Category ID:";
+=======
+    cout<<"Enter the Waste Category ID:";
+>>>>>>> origin/main
+    cin>>wid;
+    cid.push_back(wid);
+    cout<<"Enter the Category Description:";
+    cin.ignore();
+    getline(cin,des);
+    desc.push_back(des);
+    cout<<"Enter Handling Instructions:";
+    getline(cin,ins);
+    inst.push_back(ins);
+    cout<<"Is the Category Recyclable/Biodegradable/Waste (R/C/W):";
+    cin>>y;
+    Y.push_back(y);
+    ofstream file("Waste Category Details");
+    int i=0;
+    file<<"Waste Category Name: "<<cname[i];
+    file << "Waste Category ID: "<<cid[i]<<endl;
+    file << "Category Description: "<<desc[i]<< endl;
+    file << "Handling Instructions: "<<inst[i]<< endl;
+    file << "Recyclable:"<<y<<endl;
+    i++;
+    file.close();
+    i++;
+    cout<<"Do you want to add more Categories:(Y/N):";
+    cin>>y;
+    } while(y=='y' || y=='Y');
+    
+>>>>>>> origin/main
+}
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
 
     char more;
     do {
@@ -383,9 +484,55 @@ int E_quantity[100];
 vector<int>pendingRequests;
 
 void collection_req() {
+<<<<<<< HEAD
     int activeCount=0;
     for(int j=0;j<n;j++) {
         if(status[j]=="Active" || status[j]=="active") activeCount++;
+=======
+cout<<"\nEnter the number of Collection requests:"<<endl;
+    cin>>r;
+    for(int k=0;k<r;k++) {
+        cout<<"\nEnter the Collection Request-"<<k+1<<" Details:\n";
+        cout << "Request_ID :";
+        cin >> R_ID[k];
+
+    hh:
+    cout << "Household ID :";
+    cin >> R_HID[k];
+    int found = 0;
+    for(int j=0;j<n;j++) {
+    if(R_HID[k]==ID[j]) {
+        found = 1;
+        break;
+    }
+    }
+    if(found==0) {
+    cout << "Unknown Household ID" << endl;
+    goto hh;
+    }
+
+    
+    cout << "Date (0-31) :";
+    cin >> date[k];
+>>>>>>> origin/main
+    
+    wCa:
+    
+    cout << "Waste Category :";
+    getline(cin,wCat[k]);
+    
+    int count = 0;
+    
+    for(int i=0; i < cname.size();i++){
+        
+<<<<<<< HEAD
+    if(wCat == cname[i]){
+=======
+    if(wCat[k] == cname[i]){
+>>>>>>> origin/main
+        
+        count++;
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     }
     char more;
     do {
@@ -588,7 +735,100 @@ public:
         cout<<"Invalid Capacity! Must be greater than 0."<<endl;
         goto vcap;
     }
+<<<<<<< HEAD
     remCapacity[i] = capacity[i];
+=======
+    cout<<"Assigned Area / Block:";
+    cin.ignore();
+    getline(cin,area[i]);
+    }
+    }
+=======
+    cin >> E_quantity[k];
+>>>>>>> origin/main
+
+            if(E_quantity[k] <= 0){
+                
+                cout << "Invalid Quantity" << endl;
+                
+                goto EQ;
+            }
+    R_status[k] = "Pending";
+    pendingRequests.push_back(k);
+    cout << "Request registered. Status: " << R_status[k] << endl;
+}
+
+}
+void rcases() {
+    int sid,found=-1;
+    cout<<"\nEnter the Request ID to search: ";
+    cin>>sid;
+    for(int i=0;i<r;i++) {
+        if(R_ID[i]==sid) {
+            found = i;
+            break;
+        }
+    }
+    if(found==-1) {
+        cout<<"Request ID not found"<<endl;
+    }
+    else {
+        cout<<"\nRequest ID:"<<R_ID[found]<<endl;
+        cout<<"Household ID:"<<R_HID[found]<<endl;
+        cout<<"Date:"<<date[found]<<endl;
+        cout<<"Waste Category:"<<wCat[found]<<endl;
+        cout<<"Estimated Quantity:"<<E_quantity[found]<<" kg"<<endl;
+        cout<<"Status:"<<R_status[found]<<endl;
+    }
+    int cid_req,cfound = -1;
+    cout<<"\nEnter the Request ID to cancel:";
+    cin>>cid_req;
+    for(int i=0;i<r;i++) {
+        if(R_ID[i]==cid_req) {
+            cfound=i;
+            break;
+        }
+    }
+    if(cfound==-1) {
+        cout<<"Request ID not found"<<endl;
+    }
+    else if(R_status[cfound]=="Completed") {
+        cout<<"Cannot cancel a request that is already completed"<<endl;
+    }
+    else if(R_status[cfound]=="Cancelled") {
+        cout<<"Request is already cancelled"<<endl;
+    }
+    else {
+        R_status[cfound] = "Cancelled";
+        cout<<"Request "<<R_ID[cfound]<<" cancelled. Status:"<<R_status[cfound]<<endl;
+    }
+}
+public:
+    int vid[100],capacity[100],k;
+    string staff[100],area[100],availability[100];
+    
+    void vehicle() {
+    cout<<"\n\nEnter the Vehicle and Staff Details:\n";
+    cout<<"Enter number of Vehicles: ";
+    cin>>k;
+
+    for(int i=0;i<k;i++) {
+    cout<<"\nEnter Vehicle-"<<i+1<<" details:\n";
+    vid:
+    cout<<"Vehicle ID:";
+    cin>>vid[i];
+    for(int j=0;j<i;j++) {
+        if(vid[i]==vid[j]) {
+            cout<<"Duplicate Vehicle ID:";
+            goto vid;
+        }
+    }
+    cout<<"Staff / Team Name:";
+    cin.ignore();
+    getline(cin,staff[i]);
+    cout<<"Capacity (kg):";
+    cin>>capacity[i];
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     avail:
     cout<<"Availability (Available/Unavailable):";
     cin>>availability[i];
@@ -600,7 +840,11 @@ public:
     int are=0;
     block:
     cout<<"Assigned Block:";
+<<<<<<< HEAD
     getline(cin>>ws, area[i]);
+=======
+    cin>>area[i];
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     
     for(int j=0;j<n;j++) {
         if(area[i]==Address[j]) {
@@ -630,7 +874,11 @@ void scheduling() {
         
     cout<<"\nEnter the Scheduling Details:"<<endl;
 
+<<<<<<< HEAD
     for(int i=0;i<(int)pendingRequests.size();i++) {
+=======
+    for(int i=0;i<pendingRequests.size();i++) {
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
         int ri=pendingRequests[i];
         if(R_status[ri]=="Cancelled") {
           sdate[ri]=0;
@@ -638,6 +886,7 @@ void scheduling() {
           sarea[ri]="-";
           continue;
          }
+<<<<<<< HEAD
         if(svid[ri]!=0) {
             continue;
         }
@@ -652,16 +901,29 @@ void scheduling() {
         }
         cout<<"Enter Area: ";
         getline(cin>>ws, sarea[ri]);
+=======
+        cout<<"\nRequest ID: "<<R_ID[ri]<<endl;
+        cout<<"Enter Scheduling Date: ";
+        cin>>sdate[ri];
+        cout<<"Enter Area: ";
+        cin>>sarea[ri];
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
         cout<<"Enter Vehicle ID: ";
         cin>>svid[ri];
         int f=0;
       for(int j=0;j<k;j++) {
+<<<<<<< HEAD
 if(svid[ri]==vid[j] && sarea[ri]==area[j] &&(availability[j]=="Available" ||availability[j]=="available") && remCapacity[j]>=E_quantity[ri]) {
     f=1;
     remCapacity[j]-=E_quantity[ri];
     if(remCapacity[j]==0) {
         availability[j]="Unavailable";
     }
+=======
+if(svid[ri]==vid[j] && sarea[ri]==area[j] &&(availability[j]=="Available" ||availability[j]=="available") &&capacity[j]>=E_quantity[ri]) {
+    f=1;
+    availability[j]="Unavailable";
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     break;
     }
     }
@@ -670,6 +932,7 @@ if(svid[ri]==vid[j] && sarea[ri]==area[j] &&(availability[j]=="Available" ||avai
     scount++;
     }
     else {
+<<<<<<< HEAD
     cout<<"Vehicle Not Available, Over Capacity, or Invalid Assignment\n";
     sdate[ri]=0;
     svid[ri]=0;
@@ -680,6 +943,9 @@ if(svid[ri]==vid[j] && sarea[ri]==area[j] &&(availability[j]=="Available" ||avai
     if(retry=='y' || retry=='Y') {
         goto resched;
     }
+=======
+    cout<<"Vehicle Not Available or Invalid Assignment\n";
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     }
     }
 
@@ -692,7 +958,11 @@ public:
 
 void collection_record() {
 
+<<<<<<< HEAD
     cout<<"\n\nCollection Record Module:"<<endl;
+=======
+    cout<<"\n\nCollection Record Module:"<<endl;;
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
 
     for(int i=0;i<r;i++) {
         s=0;
@@ -704,9 +974,12 @@ void collection_record() {
          C_remarks[i] = "Request cancelled";
          continue;
     }
+<<<<<<< HEAD
         if(R_status[i]=="Completed") {
             continue;
         }
+=======
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
          cout<<"Request ID: "<<R_ID[i]<<endl;
          char done;
          cout<<"Has this request been collected? (Y/N): ";
@@ -724,14 +997,22 @@ void collection_record() {
         wd:
         cout<<"Enter the Waste Category ID:";
         cin>>C_WID[i];
+<<<<<<< HEAD
         for(int j=0;j<(int)cid.size();j++) {
+=======
+        for(int j=0;j<cid.size();j++) {
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
             if(C_WID[i]==cid[j]) {
                 s++;
                 break;
             }
         }
         if(s==0) {
+<<<<<<< HEAD
             cout<<"Invalid Waste ID"<<endl;
+=======
+            cout<<"Invalid Waste ID";
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
             goto wd;
         }
         stat:
@@ -788,7 +1069,11 @@ void segregation() {
 do {
     totalByCat=0;
     r_quantity=b_quantity=w_quantity=0;
+<<<<<<< HEAD
     for(int j=0;j<(int)cname.size();j++) {
+=======
+    for(int j=0;j<cname.size();j++) {
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
         do {
             cout<<"Segregated quantity of "<<cname[j]<<" (kg): ";
             cin>>uid[j];
@@ -816,14 +1101,23 @@ cout<<"Segregation record saved"<<endl;
     cout<<"Quantity sent for composting(in kg):";
     cin>>bk;
     if(bk<0 || bk>b_quantity) {
+<<<<<<< HEAD
         cout<<"Invalid Biodegradable Quantity"<<endl;
         goto bo;
+=======
+        cout<<"Invalid Recyclable Quantity"<<endl;
+        goto bo;;
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     }
     wo:
     cout<<"Quantity of remaining residual waste(in kg):";
     cin>>w;
     if(w<0 || w>w_quantity) {
+<<<<<<< HEAD
         cout<<"Invalid Residual Quantity"<<endl;
+=======
+        cout<<"Invalid Recyclable Quantity"<<endl;
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
         goto wo;
     }
     
@@ -835,6 +1129,7 @@ double rate,total[100],payment[100],balance[100];
 
 void charges() {
     cout<<"\n\nCharges and Payment Details:\n";
+<<<<<<< HEAD
     
     while(true) {
         try {
@@ -853,6 +1148,11 @@ void charges() {
     if(T_ID[i]!=0 && balance[i]==0) {
         continue;
     }
+=======
+    cout<<"Enter Waste Collection Rate per kg: ";
+    cin>>rate;
+    for(int i=0;i<r;i++) {
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     cout<<"\nRequest ID: "<<R_ID[i]<<endl;
     hid:
     cout<<"Enter Household ID: ";
@@ -906,6 +1206,7 @@ void charges() {
     }
 }
 
+<<<<<<< HEAD
 void saveData() {
     ofstream out("records_backup.txt");
     if(!out) {
@@ -1065,6 +1366,12 @@ void report() {
     ofstream file("Community Waste Collection & Recycling Management System Report");
     if (!file.is_open()) {
     cout<<"Could not create or open the report file\n";
+=======
+void report() {
+    ofstream file("Community Waste Collection & Recycling Management System Report");
+    if (!file.is_open()) {
+    cout<<"No saved data file found\n";
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     return;
     }
     
@@ -1072,7 +1379,11 @@ void report() {
     
     file<<"\n\nResident Household Details:"<<endl;
    
+<<<<<<< HEAD
    for(int i=0;i<n;i++) {
+=======
+   for(int i=0;i<n;i++){
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
        
        file <<"\nDetails of Resident-"<<i+1<<":\n";
        file << "Household ID :"<<ID[i]<<endl;
@@ -1089,7 +1400,11 @@ void report() {
    
    
     file<<"\n\nWaste Category Details"<<endl;
+<<<<<<< HEAD
     for(int i=0;i<(int)cname.size();i++) {
+=======
+    for(int i=0;i<cname.size();i++) {
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     file<<"\nWaste Category Name: "<<cname[i]<<endl;
     file << "Waste Category ID: "<<cid[i]<<endl;
     file << "Category Description: "<<desc[i]<< endl;
@@ -1134,7 +1449,11 @@ file<<"\n\nScheduling Details Report"<<endl;
         file<<i+1<<"\nRequest ID: "<<R_ID[i]<<endl;
         file<<"Collected Quantity: "<<C_quantity[i]<<endl;
         file<<"Collected Waste Category:";
+<<<<<<< HEAD
         for(int j=0;j<(int)cname.size();j++) {
+=======
+        for(int j=0;j<cname.size();j++) {
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
             if(cid[j]==C_WID[i]) {
                 file<<cname[j]<<endl;
                 break;
@@ -1147,7 +1466,11 @@ file<<"\n\nScheduling Details Report"<<endl;
         
     file<<"\n\nSegregation and Recycling Report:"<<endl;
     file<<"\nQuantity per Waste Category:"<<endl;
+<<<<<<< HEAD
     for(int i=0;i<(int)cname.size();i++) {
+=======
+    for(int i=0;i<cname.size();i++) {
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
         file<<"\nCategory:"<<cname[i]<<endl;
         file<<"Quantity:"<<uid[i]<<endl;
     }
@@ -1162,7 +1485,11 @@ file<<"\n\nScheduling Details Report"<<endl;
     file<<"Household ID: "<<P_ID[i]<<endl;
     file<<"Total Collection Charge: "<<total[i]<<endl;
     if(C_quantity[i]==0) {
+<<<<<<< HEAD
         file<<"No Collection Charge"<<endl;
+=======
+        cout<<"No Collection Charge"<<endl;
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
         continue;
     }
     file<<"Enter Transaction ID: "<<T_ID[i]<<endl;
@@ -1214,7 +1541,11 @@ void CRreport() {
             continue;
         }
 
+<<<<<<< HEAD
         for(int j=0;j<(int)cid.size();j++) {
+=======
+        for(int j=0;j<cid.size();j++) {
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
             if(C_WID[i]==cid[j]) {
                 if(Y[j]=='R' || Y[j]=='r') {
                   recycle_tot+=C_quantity[i];
@@ -1226,19 +1557,31 @@ void CRreport() {
             }
         }
     }
+<<<<<<< HEAD
     cout<<"\nRecyclable waste collected (in period):"<<recycle_tot<<" kg"<<endl;
     cout<<"Biodegradable waste collected (in period):"<<compost_tot<<" kg"<<endl;
     cout<<"Total sent for recycling:"<<rk<<" kg"<<endl;
     cout<<"Total sent for composting:"<<bk<<" kg"<<endl;
+=======
+    cout<<"\nRecyclable waste collected:"<<recycle_tot<<" kg"<<endl;
+    cout<<"Biodegradable waste collected:"<<compost_tot<<" kg"<<endl;
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
 }
 };
 
 
 
+<<<<<<< HEAD
 int main() {
     ifstream file("Community Waste Collection & Recycling Management System Report");
     if(!file) {
     cout<<"No saved file found-Starting New"<<endl;
+=======
+int main(){
+    ifstream file("Community Waste Collection & Recycling Management System Report");
+    if(!file) {
+    cout<<"No saved file found. Starting fresh."<<endl;
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     }
     else {
     cout<<"Previous report:"<<endl;
@@ -1248,24 +1591,36 @@ int main() {
     }
     file.close();
     }
+<<<<<<< HEAD
 
     Resident r(0);
     if(r.loadData()) {
         cout<<"\nAll saved records restored successfully ("<<r.n<<" households, "<<r.cname.size()<<" categories, "<<r.r<<" requests, "<<r.k<<" vehicles)."<<endl;
     }
 
+=======
+    int noR;
+    cout << "Enter No.of Residents :";
+    cin >> noR;
+   
+    Resident r(noR);
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
     r.disp();
     r.binaryTest();
     r.waste();
     r.collection_req();
     r.rcases();
     r.vehicle();
+<<<<<<< HEAD
     r.scheduling();
     r.collection_record();
     r.segregation();
     r.charges();
     r.report();
     r.CRreport();
+=======
+    
+>>>>>>> 9b5f406cf4ba206b958f81928222474927cb52c1
 
     return 0;
 }
